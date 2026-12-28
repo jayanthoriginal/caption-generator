@@ -1,10 +1,19 @@
-# AI Caption Generator
-A terminal app that writes 3 Instagram captions for any topic using the Gemini API.
+# ContentForge (Week 2)
+
+A command-line assistant that writes captions, tweets and blog outlines from reusable prompt templates.
+
+## Features
+- System prompt that fixes the voice and rules
+- Templates for captions, tweets and blog outlines
+- Few-shot examples for tweets
+- Regenerate the last result with a new instruction
+- History saved to `history.json` and loaded on startup
+- Hashtags added to captions
 
 ## Setup
-1. Get a free API key from https://aistudio.google.com/apikey
-2. `python -m pip install -r requirements.txt`
-3. Create a `.env` file containing `GEMINI_API_KEY=your_key`
-4. `python caption.py`
+1. `pip install -r requirements.txt`
+2. Create a `.env` file containing `GEMINI_API_KEY=your_key`
 
-Type `quit` to exit.
+## Run
+- `python menu.py` for the app
+- `python compare.py` to compare tweets with and without examples
