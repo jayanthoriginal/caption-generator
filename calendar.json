@@ -1,0 +1,79 @@
+[
+  {
+    "day": "Monday",
+    "type": "tweet",
+    "topic": "studying",
+    "text": "Set a timer for 25 minutes, put your phone away, and focus on one task. Small study blocks add up fast.",
+    "hashtags": [
+      "#StudyTips",
+      "#Focus",
+      "#Productivity"
+    ]
+  },
+  {
+    "day": "Tuesday",
+    "type": "caption",
+    "topic": "sleep",
+    "text": "Try stepping away from bright screens an hour before bed. Giving your eyes and brain a break from digital light makes it much easier to drift off naturally.",
+    "hashtags": [
+      "#SleepTips",
+      "#HealthyHabits",
+      "#RestAndReset"
+    ]
+  },
+  {
+    "day": "Wednesday",
+    "type": "tweet",
+    "topic": "exercise",
+    "text": "You do not need hours at the gym to make progress. A quick 20-minute walk or bodyweight circuit gets your blood moving.",
+    "hashtags": [
+      "#Exercise",
+      "#Fitness",
+      "#StayActive"
+    ]
+  },
+  {
+    "day": "Thursday",
+    "type": "blog_outline",
+    "topic": "studying",
+    "text": "Outline: 1. Review notes daily. 2. Teach concepts to someone else. 3. Take regular breaks to prevent burnout.",
+    "hashtags": [
+      "#StudyHacks",
+      "#Learning",
+      "#StudentLife"
+    ]
+  },
+  {
+    "day": "Friday",
+    "type": "caption",
+    "topic": "sleep",
+    "text": "End your week with quality rest. Avoid bright screens right before bed to help your mind wind down naturally.",
+    "hashtags": [
+      "#SleepTips",
+      "#FridayRest",
+      "#Health"
+    ]
+  },
+  {
+    "day": "Saturday",
+    "type": "tweet",
+    "topic": "exercise",
+    "text": "Weekend movement feels different. Try outdoor jogging, swimming, or stretching to recharge your energy.",
+    "hashtags": [
+      "#WeekendWorkout",
+      "#Movement",
+      "#ActiveLifestyle"
+    ]
+  },
+  {
+    "day": "Sunday",
+    "type": "blog_outline",
+    "topic": "studying",
+    "text": "Outline: 1. Clean your study desk. 2. Map out the week ahead. 3. Prepare study materials in advance.",
+    "hashtags": [
+      "#SundayPrep",
+      "#StudyRoutine",
+      "#Organization"
+    ]
+  }
+]

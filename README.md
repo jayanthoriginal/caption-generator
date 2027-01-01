@@ -17,3 +17,15 @@ A command-line assistant that writes captions, tweets and blog outlines from reu
 ## Run
 - `python menu.py` for the app
 - `python compare.py` to compare tweets with and without examples
+
+## Week 3: content calendar
+- Menu `6` generates a 7-day calendar as JSON and saves it to `calendar.json`
+- Menu `7` loads and shows it as a table
+- Menu `8` regenerates one day and keeps the rest
+- Replies are validated, with up to 2 retries for invalid output
+- `python test_retry.py` demonstrates the retry logic with broken JSON
+
+Schema of one item:
+```json
+{"day": "Monday", "type": "caption", "topic": "...", "text": "...", "hashtags": ["..."]}
+```

@@ -2,6 +2,7 @@
 
 import re
 
+import content_calendar as cal
 import prompts
 from history import ContentHistory
 from llm import generate
@@ -13,6 +14,9 @@ MENU = """
 4) View history
 5) Quit
 r) Regenerate last
+6) Generate calendar
+7) View calendar
+8) Regenerate one day
 """
 
 
@@ -79,6 +83,28 @@ def finish(content_type, topic, output, extra, history):
     history.add(content_type, topic, output + extra)
 
 
+def ask_json(prompt):
+    return generate(prompts.JSON_SYSTEM_PROMPT, prompt)
+
+
+def new_calendar():
+    topics = [t.strip() for t in ask("Topics (separate with commas)").split(",") if t.strip()]
+    if not topics:
+        print("Enter at least one topic.")
+        return
+    items = cal.generate_calendar(ask_json, topics)
+    cal.save_calendar(items)
+    cal.show_calendar(items)
+    print("Saved to calendar.json")
+
+
+def redo_day():
+    items = cal.load_calendar()
+    items = cal.regenerate_day(ask_json, items, ask("Day"))
+    cal.save_calendar(items)
+    cal.show_calendar(items)
+
+
 def main():
     history = ContentHistory()
     last = None
@@ -100,6 +126,12 @@ def main():
                         regenerate(last, history)
                     else:
                         print("Generate something first.")
+                elif choice == "6":
+                    new_calendar()
+                elif choice == "7":
+                    cal.show_calendar(cal.load_calendar())
+                elif choice == "8":
+                    redo_day()
                 else:
                     print("Invalid choice.")
             except Exception as error:  # keep the menu running if the API fails

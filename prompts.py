@@ -55,3 +55,51 @@ def hashtag_suggestions(topic):
         f"Suggest 5 to 8 relevant hashtags for: {topic}\n"
         "Reply with the hashtags only, on one line, separated by spaces."
     )
+
+
+# ----- Week 3: structured JSON output -----
+
+JSON_SYSTEM_PROMPT = (
+    "You are ContentForge, a social media planner. Stay on the given topics, use "
+    "plain English and do not invent facts or statistics. Respond with only valid "
+    "JSON: no markdown, no code fences, no explanations."
+)
+
+EXAMPLE_ITEM = (
+    '{"day": "Monday", "type": "caption", "topic": "morning walks", '
+    '"text": "Start slow, start outside.", "hashtags": ["#Wellness", "#MorningWalk"]}'
+)
+
+SCHEMA_RULES = (
+    'Each object must have exactly these keys: "day", "type", "topic", "text", "hashtags".\n'
+    '"type" is one of "caption", "tweet" or "blog_outline". "hashtags" is a list of strings.\n'
+    '"text" is a single string under 280 characters.\n'
+    f"Example of one object: {EXAMPLE_ITEM}"
+)
+
+
+def content_calendar(plan):
+    """plan is a list of (day, topic) pairs."""
+    lines = "\n".join(f"- {day}: {topic}" for day, topic in plan)
+    return (
+        "Create a content calendar as a JSON array with one object per day, "
+        "in this order:\n"
+        f"{lines}\n\n{SCHEMA_RULES}"
+    )
+
+
+def single_day(day, content_type, topic, old_text):
+    return (
+        "Return a JSON array containing exactly one object.\n"
+        f'Use "day": "{day}", "type": "{content_type}" and this topic: {topic}\n'
+        f"Write something clearly different from: {old_text}\n\n{SCHEMA_RULES}"
+    )
+
+
+def fix_json(original_prompt, bad_response, error):
+    return (
+        f"{original_prompt}\n\n"
+        f"Your previous reply was:\n{bad_response}\n\n"
+        f"This was not valid JSON for the schema ({error}). "
+        "Please fix it and return only JSON."
+    )
