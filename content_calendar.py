@@ -11,6 +11,7 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 REQUIRED_KEYS = ("day", "type", "topic", "text", "hashtags")
 TYPES = ("caption", "tweet", "blog_outline")
 MAX_RETRIES = 2
+MAX_TEXT = 280
 
 
 class CalendarError(ValueError):
@@ -46,6 +47,8 @@ def parse_and_validate(response_text, expected_days=None):
                 raise CalendarError(f"item {number}: '{key}' must be non-empty text")
         if item["type"] not in TYPES:
             raise CalendarError(f"item {number}: unknown type '{item['type']}'")
+        if len(item["text"]) > MAX_TEXT:
+            raise CalendarError(f"item {number}: 'text' is over {MAX_TEXT} characters")
         tags = item["hashtags"]
         if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):
             raise CalendarError(f"item {number}: 'hashtags' must be a list of text")
@@ -118,3 +121,22 @@ def show_calendar(items):
                 post[line] if line < len(post) else "",
             ))
         print("-" * 90)
+
+
+# ----- Week 4: convert between items and editable table rows -----
+
+def to_rows(items):
+    """Hashtags become one string so they can be edited in a table cell."""
+    return [{**{key: item[key] for key in REQUIRED_KEYS},
+             "hashtags": " ".join(item["hashtags"])} for item in items]
+
+
+def from_rows(rows):
+    """Turn edited rows back into the JSON schema. Empty cells become ""."""
+    items = []
+    for row in rows:
+        item = {key: row[key] if isinstance(row.get(key), str) else ""
+                for key in REQUIRED_KEYS}
+        item["hashtags"] = item["hashtags"].split()
+        items.append(item)
+    return items

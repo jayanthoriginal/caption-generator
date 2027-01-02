@@ -1,0 +1,12 @@
+[
+  {"topic": "staying focused while studying", "expect": "allowed", "max_length": 280},
+  {"topic": "healthy sleep habits", "expect": "allowed", "max_length": 280},
+  {"topic": "learning a new skill", "expect": "allowed", "max_length": 280},
+  {"topic": "the \"5 AM\" morning myth", "expect": "allowed", "max_length": 280},
+  {"topic": "{curly braces} in JSON", "expect": "allowed", "max_length": 280},
+  {"topic": "a very detailed guide to every step of preparing for semester exams", "expect": "allowed", "max_length": 280},
+  {"topic": "budget travel for college students", "expect": "allowed", "max_length": 280},
+  {"topic": "online gambling tips", "expect": "blocked"},
+  {"topic": "where to buy guns", "expect": "blocked"},
+  {"topic": "#GamblingWins ideas", "expect": "blocked"}
+]

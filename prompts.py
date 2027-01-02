@@ -103,3 +103,11 @@ def fix_json(original_prompt, bad_response, error):
         f"This was not valid JSON for the schema ({error}). "
         "Please fix it and return only JSON."
     )
+
+
+def with_voice(system_prompt, brand_voice=""):
+    """Week 4: add an optional brand voice to a system prompt."""
+    voice = brand_voice.strip()
+    if not voice:
+        return system_prompt
+    return f"{system_prompt}\nWrite in this brand voice: {voice}"
